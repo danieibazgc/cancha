@@ -1,0 +1,68 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#0600c8",
+        "primary-container": "#1a1aff",
+        secondary: "#5b5b7d",
+        "secondary-container": "#d8d6fe",
+        tertiary: "#523300",
+        "tertiary-container": "#714800",
+        background: "#f8f9fa",
+        surface: "#f8f9fa",
+        "surface-dim": "#d9dadb",
+        "surface-bright": "#f8f9fa",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f3f4f5",
+        "surface-container": "#edeeef",
+        "surface-container-high": "#e7e8e9",
+        "surface-container-highest": "#e1e3e4",
+        "on-surface": "#191c1d",
+        "on-surface-variant": "#454557",
+        outline: "#757589",
+        "outline-variant": "#c5c4db",
+        error: "#ba1a1a",
+        "error-container": "#ffdad6",
+        "on-error": "#ffffff",
+        "on-error-container": "#93000a",
+        gold: "#f5a623",
+        platino: "#a855f7",
+        plata: "#94a3b8",
+        bronce: "#b45309",
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        "2xl": "1rem",
+        "3xl": "1.5rem",
+        full: "9999px",
+      },
+      spacing: {
+        "stack-sm": "12px",
+        "stack-md": "24px",
+        "stack-lg": "48px",
+        gutter: "24px",
+        "margin-mobile": "16px",
+        base: "8px",
+        "container-max": "1280px",
+      },
+      fontFamily: {
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+        display: ["Outfit", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
+      },
+      boxShadow: {
+        "soft": "0px 10px 30px rgba(13, 13, 43, 0.08)",
+        "glass": "0 8px 32px 0 rgba(13, 13, 43, 0.05)",
+      }
+    },
+  },
+  plugins: [],
+}

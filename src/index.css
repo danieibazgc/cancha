@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Cancha Dark Mode Palette ── */
+  --color-cancha-green: #00D084;
+  --color-cancha-dark: #0A0E1A;
+  --color-cancha-surface: #111827;
+  --color-cancha-surface-2: #1a2235;
+  --color-cancha-border: #1F2937;
+  --color-cancha-border-light: #374151;
+
+  /* Badge Rarity */
+  --color-badge-bronze: #CD7F32;
+  --color-badge-silver: #C0C0C0;
+  --color-badge-gold: #FFD700;
+  --color-badge-platinum: #E5E4E2;
+
+  /* Semantic */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+
+  /* Text */
+  --color-text-primary: #F9FAFB;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #6B7280;
+
+  /* Typography */
+  --font-display: "Syne", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Spacing */
+  --spacing-container-max: 1280px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-glow-green: 0 0 30px rgba(0,208,132,0.15);
+  --shadow-glow-gold: 0 0 30px rgba(255,215,0,0.2);
+
+  /* Radius */
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+}
+
+/* ── Global Base ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0E1A;
+  color: #F9FAFB;
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4B5563;
+}
+
+/* ── Animations ── */
+
+/* Badge appear - staggered entry on homepage */
+@keyframes badge-appear {
+  0%   { opacity: 0; transform: scale(0.6) translateY(20px); }
+  70%  { opacity: 1; transform: scale(1.05) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Badge reveal on success page */
+@keyframes badge-reveal {
+  0%   { opacity: 0; transform: scale(0); filter: brightness(3); }
+  50%  { opacity: 1; transform: scale(1.15); filter: brightness(1.5); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+/* Timer pulse for urgency */
+@keyframes timer-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+/* Shimmer for platinum/gold badges */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Confetti */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+}
+
+/* Page fade-in */
+@keyframes page-enter {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Float animation for hero */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* Pulse glow for CTA */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,208,132,0.4); }
+  50%      { box-shadow: 0 0 20px 8px rgba(0,208,132,0.15); }
+}
+
+/* Glow pulse for pitch overlay */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 208, 132, 0.2), 0 0 15px rgba(0, 208, 132, 0.1); }
+  50% { box-shadow: 0 0 15px rgba(0, 208, 132, 0.5), 0 0 30px rgba(0, 208, 132, 0.25); border-color: rgba(0, 208, 132, 0.6); }
+}
+
+/* Count up animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Skeleton loading */
+@keyframes skeleton-pulse {
+  0%   { opacity: 0.6; }
+  50%  { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+/* ── Utility Classes ── */
+@utility animate-badge-appear {
+  animation: badge-appear 0.5s ease-out both;
+}
+
+@utility animate-badge-reveal {
+  animation: badge-reveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@utility animate-timer-pulse {
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+@utility animate-shimmer {
+  background: linear-gradient(90deg, #B8B8B8, #FFFFFF, #E5E4E2, #FFFFFF, #B8B8B8);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility animate-page-enter {
+  animation: page-enter 0.3s ease-out both;
+}
+
+@utility animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@utility animate-skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@utility glass-dark {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@utility glass-surface {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility glass-pitch {
+  background: rgba(10, 14, 26, 0.88);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(0, 208, 132, 0.35);
+  box-shadow: 0 10px 40px -10px rgba(0, 208, 132, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+@utility animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@utility border-glow-green {
+  border-color: rgba(0, 208, 132, 0.5);
+  box-shadow: 0 0 15px rgba(0, 208, 132, 0.2);
+}
+
+@utility perspective-1000 {
+  perspective: 1000px;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
+
+@utility rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@utility hover-lift {
+  transition: all 0.3s ease-out;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@utility hover-glow-green {
+  transition: all 0.3s ease-out;
+  &:hover {
+    border-color: #00D084;
+    box-shadow: 0 0 20px rgba(0, 208, 132, 0.12);
+  }
+}
+
+/* ── Confetti Particle ── */
+.confetti-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confetti-fall 2s ease-in both;
+  pointer-events: none;
+}
+
+/* Badge appear stagger delays */
+.badge-stagger-1 { animation-delay: 0.1s; }
+.badge-stagger-2 { animation-delay: 0.2s; }
+.badge-stagger-3 { animation-delay: 0.3s; }
+.badge-stagger-4 { animation-delay: 0.4s; }
+.badge-stagger-5 { animation-delay: 0.5s; }
+.badge-stagger-6 { animation-delay: 0.6s; }
+.badge-stagger-7 { animation-delay: 0.7s; }
+.badge-stagger-8 { animation-delay: 0.8s; }
+
